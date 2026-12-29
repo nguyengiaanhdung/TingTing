@@ -1,0 +1,15 @@
+{
+  "appId": "vn.emmay.tingting",
+  "appName": "Ting Ting",
+  "webDir": "dist",
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#F6F7F5"
+  },
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "capacitor",
+    "url": "https://ais-pre-4gs53mf3ixwatoqvfxujmc-507313846550.asia-southeast1.run.app",
+    "cleartext": false
+  }
+}

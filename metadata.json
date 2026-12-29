@@ -1,0 +1,6 @@
+{
+  "name": "Ting Ting",
+  "description": "Ứng dụng quản lý chi tiêu gia đình thông minh bởi EmMay JSC — quét hóa đơn AI, đồng bộ thành viên gia đình, báo cáo biểu đồ tuần/tháng/năm, cảnh báo ngân sách, hỗ trợ iPhone PWA, Face ID và xuất Excel/PDF.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
