@@ -85,3 +85,10 @@ export interface SecuritySettings {
   biometricCredentialId: string;
   autoLockOnHide: boolean;
 }
+
+export interface OverviewBgConfig {
+  mode: 'preset' | 'custom' | 'gradient';
+  presetId: string;
+  customDataUrl: string;
+  overlayOpacity: number; // 25 - 85
+}

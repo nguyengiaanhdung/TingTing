@@ -10,8 +10,9 @@ import {
   Sparkles,
   Wallet,
 } from 'lucide-react';
-import { CATEGORY_MAP, FAMILY_BANNER_SRC } from '../constants';
-import type { BudgetLimit, CategoryId, FamilyWorkspace, NavTab, TransactionRecord, TransactionType } from '../types';
+import { CATEGORY_MAP } from '../constants';
+import type { BudgetLimit, CategoryId, FamilyWorkspace, NavTab, OverviewBgConfig, TransactionRecord, TransactionType } from '../types';
+import { resolveOverviewBgSrc } from '../utils/background';
 import { currentMonthKey, formatDateVN, formatVND, getMonthLabel, todayISO } from '../utils/format';
 import { CategoryIcon } from './CategoryIcon';
 import { HomeWidgetPreview } from './HomeWidgetPreview';
@@ -20,6 +21,7 @@ interface OverviewViewProps {
   family: FamilyWorkspace;
   transactions: TransactionRecord[];
   budgets: BudgetLimit[];
+  overviewBg: OverviewBgConfig;
   isCloudMode: boolean;
   syncState: 'local' | 'connecting' | 'synced' | 'error';
   onOpenAdd: (type: TransactionType) => void;
@@ -33,6 +35,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
   family,
   transactions,
   budgets,
+  overviewBg,
   isCloudMode,
   syncState,
   onOpenAdd,
@@ -113,18 +116,36 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
   const totalBudgetPct =
     family.monthlyBudget > 0 ? Math.min(100, Math.round((stats.monthSpent / family.monthlyBudget) * 100)) : 0;
 
+  const heroBgSrc = resolveOverviewBgSrc(overviewBg);
+  const heroAlpha = Math.min(0.85, Math.max(0.25, overviewBg.overlayOpacity / 100));
+
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Top 2-column Hero on Desktop */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <div className="lg:col-span-7 relative rounded-3xl overflow-hidden min-h-[250px] flex flex-col justify-between bg-stone-900 text-white shadow-sm">
-          <img
-            src={FAMILY_BANNER_SRC}
-            alt="Gia đình Ting Ting"
-            referrerPolicy="no-referrer"
-            className="absolute inset-0 w-full h-full object-cover object-center"
+        <div
+          className={`lg:col-span-7 relative rounded-3xl overflow-hidden min-h-[250px] flex flex-col justify-between text-white shadow-sm ${
+            heroBgSrc
+              ? 'bg-stone-900'
+              : 'bg-gradient-to-br from-orange-500 via-orange-600 to-emerald-600'
+          }`}
+        >
+          {heroBgSrc && (
+            <img
+              src={heroBgSrc}
+              alt="Hình nền Tổng quan Ting Ting"
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 w-full h-full object-cover object-center"
+            />
+          )}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: heroBgSrc
+                ? `linear-gradient(to top, rgba(0,0,0,${Math.min(0.92, heroAlpha + 0.18)}), rgba(0,0,0,${heroAlpha * 0.72}) 55%, rgba(0,0,0,${heroAlpha * 0.45}))`
+                : `rgba(0,0,0,${heroAlpha * 0.25})`,
+            }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/30" />
 
           <div className="relative z-10 p-5 sm:p-6 flex items-start justify-between gap-3">
             <div>

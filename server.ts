@@ -197,7 +197,9 @@ async function startServer() {
           },
           transform(code, id) {
             if (id.includes('vite/dist/client/client.mjs')) {
-              return code.replace('await wsTransport.connect(handlers);', '// HMR WebSocket disabled for proxied preview');
+              return code
+                .replace('await wsTransport.connect(handlers);', '// HMR WebSocket disabled for proxied preview')
+                .replace('ws.send(JSON.stringify(data));', 'ws?.send(JSON.stringify(data));');
             }
           },
         },

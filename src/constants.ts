@@ -1,7 +1,29 @@
-import type { BudgetCategoryId, BudgetLimit, CategoryId, CategoryMeta, TransactionRecord } from './types';
+import type { BudgetCategoryId, BudgetLimit, CategoryId, CategoryMeta, OverviewBgConfig, TransactionRecord } from './types';
 
 export const FAMILY_BANNER_SRC = '/src/assets/images/family_finance_banner_1798190484060.jpg';
 export const TING_TING_ICON_SRC = '/src/assets/images/ting_ting_icon_1798190483082.jpg';
+
+export interface OverviewBgPreset {
+  id: string;
+  label: string;
+  src: string;
+  isGradient?: boolean;
+}
+
+export const OVERVIEW_BG_PRESETS: OverviewBgPreset[] = [
+  { id: 'family', label: 'Gia đình ấm áp', src: FAMILY_BANNER_SRC },
+  { id: 'nature', label: 'Thiên nhiên xanh', src: '/src/assets/images/bg_green_nature_1798521803523.jpg' },
+  { id: 'cozy', label: 'Góc nhà tối giản', src: '/src/assets/images/bg_cozy_home_1798521804645.jpg' },
+  { id: 'sunset', label: 'Hoàng hôn cam', src: '/src/assets/images/bg_sunset_terrace_1798521804903.jpg' },
+  { id: 'gradient', label: 'Cam – Xanh lá', src: '', isGradient: true },
+];
+
+export const DEFAULT_OVERVIEW_BG: OverviewBgConfig = {
+  mode: 'preset',
+  presetId: 'family',
+  customDataUrl: '',
+  overlayOpacity: 60,
+};
 
 export const CATEGORIES: CategoryMeta[] = [
   { id: 'food', label: 'Ăn uống', color: '#F97316', tintLight: 'bg-orange-50 text-orange-700', tintDark: 'dark:bg-orange-500/15 dark:text-orange-300', iconName: 'Utensils' },

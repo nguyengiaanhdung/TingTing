@@ -10,10 +10,11 @@ import {
   Sun,
 } from 'lucide-react';
 import { TING_TING_ICON_SRC } from '../constants';
-import type { BudgetLimit, CategoryId, FamilyWorkspace, SecuritySettings, TransactionRecord } from '../types';
+import type { BudgetLimit, CategoryId, FamilyWorkspace, OverviewBgConfig, SecuritySettings, TransactionRecord } from '../types';
 import { currentMonthKey, todayISO } from '../utils/format';
 import { hashPin, registerBiometric } from '../utils/security';
 import { HomeWidgetPreview } from './HomeWidgetPreview';
+import { OverviewBackgroundPicker } from './OverviewBackgroundPicker';
 import { PWAInstallButton } from './PWAInstallButton';
 
 interface SettingsViewProps {
@@ -22,8 +23,10 @@ interface SettingsViewProps {
   transactions: TransactionRecord[];
   budgets: BudgetLimit[];
   darkMode: boolean;
+  overviewBg: OverviewBgConfig;
   security: SecuritySettings;
   onToggleDark: () => void;
+  onChangeOverviewBg: (next: OverviewBgConfig) => { ok: boolean; error?: string };
   onUpdateSecurity: (next: SecuritySettings) => void;
   onLockNow: () => void;
   onSignIn: () => Promise<{ ok: boolean; message?: string }>;
@@ -36,8 +39,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   transactions,
   budgets,
   darkMode,
+  overviewBg,
   security,
   onToggleDark,
+  onChangeOverviewBg,
   onUpdateSecurity,
   onLockNow,
   onSignIn,
@@ -342,6 +347,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Overview Background Customizer */}
+      <OverviewBackgroundPicker
+        value={overviewBg}
+        familyName={family.name}
+        balancePreview={widgetStats.monthIncome - widgetStats.monthSpent}
+        onChange={onChangeOverviewBg}
+      />
 
       {/* Widget Configurator */}
       <section className="rounded-3xl bg-white dark:bg-[#17201C] border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 space-y-4">

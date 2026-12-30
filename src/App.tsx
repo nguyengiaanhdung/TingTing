@@ -22,7 +22,8 @@ import { SettingsView } from './components/SettingsView';
 import { TransactionModal } from './components/TransactionModal';
 import { useFamilyStore } from './hooks/useFamilyStore';
 import { useOnlineStatus } from './hooks/usePWAInstall';
-import type { NavTab, SecuritySettings, TransactionRecord, TransactionType } from './types';
+import type { NavTab, OverviewBgConfig, SecuritySettings, TransactionRecord, TransactionType } from './types';
+import { loadOverviewBg, saveOverviewBg } from './utils/background';
 import { loadSecuritySettings, saveSecuritySettings } from './utils/security';
 
 const NAV_ITEMS: { id: NavTab; label: string; icon: React.FC<{ className?: string }> }[] = [
@@ -47,6 +48,7 @@ function TingTingApp() {
   });
 
   const [security, setSecurity] = useState<SecuritySettings>(() => loadSecuritySettings());
+  const [overviewBg, setOverviewBg] = useState<OverviewBgConfig>(() => loadOverviewBg());
   const [locked, setLocked] = useState<boolean>(() => {
     const s = loadSecuritySettings();
     return s.pinEnabled && Boolean(s.pinHash);
@@ -71,6 +73,14 @@ function TingTingApp() {
   const handleUpdateSecurity = (next: SecuritySettings) => {
     setSecurity(next);
     saveSecuritySettings(next);
+  };
+
+  const handleChangeOverviewBg = (next: OverviewBgConfig) => {
+    const saved = saveOverviewBg(next);
+    if (saved.ok) {
+      setOverviewBg(next);
+    }
+    return saved;
   };
 
   const openAddModal = (type: TransactionType) => {
@@ -179,6 +189,7 @@ function TingTingApp() {
             family={store.family}
             transactions={store.transactions}
             budgets={store.budgets}
+            overviewBg={overviewBg}
             isCloudMode={store.isCloudMode}
             syncState={store.syncState}
             onOpenAdd={openAddModal}
@@ -230,8 +241,10 @@ function TingTingApp() {
             transactions={store.transactions}
             budgets={store.budgets}
             darkMode={darkMode}
+            overviewBg={overviewBg}
             security={security}
             onToggleDark={() => setDarkMode((d) => !d)}
+            onChangeOverviewBg={handleChangeOverviewBg}
             onUpdateSecurity={handleUpdateSecurity}
             onLockNow={() => setLocked(true)}
             onSignIn={store.signInGoogle}

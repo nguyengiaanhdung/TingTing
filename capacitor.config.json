@@ -6,6 +6,10 @@
     "contentInset": "automatic",
     "backgroundColor": "#F6F7F5"
   },
+  "android": {
+    "backgroundColor": "#F6F7F5",
+    "allowMixedContent": false
+  },
   "server": {
     "androidScheme": "https",
     "iosScheme": "capacitor",
